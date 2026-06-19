@@ -17,7 +17,6 @@ set -euo pipefail
 HOSTS=(
   #name|tags|ephemeral?
   "marlon|tag:public,tag:public-keycloak|false"
-  "roland|tag:private|true"
   "tuffy-use-ora-01|tag:public|false"
   "vic|tag:private|false"
   "spencer|tag:private,tag:private-keycloak,tag:private-smtp|false"

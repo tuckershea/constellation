@@ -8,4 +8,6 @@
     ./locale.nix
     ./nix.nix
   ];
+
+  home-manager.backupFileExtension = "bak";
 }
