@@ -10,6 +10,7 @@
     ./boot.nix
     ./disks.nix
     ./hardware-configuration.nix
+    ./kubernetes
     ./minecraft
     ./secrets
     ./tailscale

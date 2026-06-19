@@ -9,7 +9,9 @@
   imports = [
     ./boot.nix
     ./disks.nix
+    ./docker-registry.nix
     ./hardware-configuration.nix
+    ./kubernetes
     ./secrets
     ./tailscale
 
@@ -26,6 +28,13 @@
   networking.hostId = "cf901365";
 
   system.stateVersion = "25.05";
+
+  # ACME configuration for Let's Encrypt certificates
+  security.acme = {
+    acceptTerms = true;
+    defaults.email = "acme" + "@" + "tuckershea.com";
+    defaults.renewInterval = "weekly";
+  };
 
   users.mutableUsers = false;
 
@@ -56,7 +65,7 @@
       "/etc/ssh/ssh_host_ed25519_key"
       "/etc/ssh/ssh_host_ed25519_key.pub"
     ];
-  
+
     directories = [
       "/var/log"
       "/var/lib/nixos"  # preserve uids/gids between reboots
