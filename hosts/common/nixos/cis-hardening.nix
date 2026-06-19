@@ -1,7 +1,6 @@
 # Hardedning to CIS Independent 2.0. Specification
 {
   config,
-  pkgs,
   ...
 }:
 {
@@ -21,8 +20,6 @@
 
   # CIS Independent 1.1.22
   services.autofs.enable = false;
-
-  boot.kernelPackages = pkgs.linuxPackages_hardened;
 
   users.groups.nixusers = {};
   nix.settings.allowed-users = [ "@nixusers" ];

@@ -47,11 +47,11 @@
     cloc
     coreutils
     curl
+    fastfetch
     fd
     ffmpeg
     htop
     less
-    neofetch
     ollama
     openconnect
     pre-commit
