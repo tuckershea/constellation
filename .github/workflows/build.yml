@@ -17,8 +17,6 @@ jobs:
           - os: ubuntu-latest
             target: marlon
           - os: ubuntu-latest
-            target: roland
-          - os: ubuntu-latest
             target: vic
     steps:
       - name: Create nix mount point

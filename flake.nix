@@ -7,6 +7,9 @@
     darwin.url = "github:lnl7/nix-darwin/nix-darwin-25.11";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
+    deploy-rs.url = "github:serokell/deploy-rs";
+    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
+
     home-manager.url = "github:nix-community/home-manager/release-25.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -32,9 +35,9 @@
     self,
     nixpkgs,
     darwin,
+    deploy-rs,
     home-manager,
     sops-nix,
-    nixvim,
     impermanence,
     disko,
     nix-index-database,
@@ -97,25 +100,6 @@
       specialArgs = {inherit (self) inputs outputs;};
       modules = [
         ./hosts/spencer
-        sops-nix.nixosModules.sops
-        home-manager.nixosModules.home-manager
-        impermanence.nixosModules.impermanence
-        disko.nixosModules.disko
-        {
-          home-manager.users.tuckershea.imports = [
-            ./home/tuckershea/shell
-          ];
-          home-manager.extraSpecialArgs = {inherit inputs outputs;};
-        }
-        nur.modules.nixos.default
-      ];
-    };
-
-    nixosConfigurations."roland" = nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {inherit (self) inputs outputs;};
-      modules = [
-        ./hosts/roland
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         impermanence.nixosModules.impermanence
@@ -226,5 +210,15 @@
           rotate-tailscale-keys = mkApp "rotate-tailscale-keys";
         }
     );
+
+    deploy.nodes = builtins.mapAttrs (name: host: {
+      hostname = "${name}.constellation.tuckershea.com";
+      profiles.system = {
+        user = "root";
+        path = deploy-rs.lib.${host.pkgs.stdenv.hostPlatform.system}.activate.nixos host;
+      };
+    }) self.nixosConfigurations;
+
+    checks = builtins.mapAttrs (_: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
   };
 }
