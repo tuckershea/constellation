@@ -8,8 +8,8 @@ in {
   users.users.tuckershea =
     {
       home = lib.mkMerge [
-        (lib.mkIf stdenv.isDarwin "/Users/tuckershea")
-        (lib.mkIf stdenv.isLinux "/home/tuckershea")
+        (lib.mkIf stdenv.hostPlatform.isDarwin "/Users/tuckershea")
+        (lib.mkIf stdenv.hostPlatform.isLinux "/home/tuckershea")
       ];
       shell = pkgs.fish;
       description = "Tucker Shea";
@@ -18,7 +18,7 @@ in {
        ../../../../resources/publickeys/id_tuckershea_elmira.pub
       ];
     }
-    // lib.optionalAttrs stdenv.isLinux {
+    // lib.optionalAttrs stdenv.hostPlatform.isLinux {
       group = "tuckershea";
       isNormalUser = true;
       extraGroups = [ "wheel" "nixusers" "sshusers" ];

@@ -24,10 +24,9 @@ in {
   
   config = let 
     # Some default differences between amd64 and arm64 on Hetzner
-    interface = if pkgs.system == "x86_64-linux" then "ens3"
-                                                 else "enp1s0";
-    subaddr   = if pkgs.system == "x86_64-linux" then "1"
-                                                 else "2";
+    isX86 = pkgs.stdenv.hostPlatform.system == "x86_64-linux";
+    interface = if isX86 then "ens3" else "enp1s0";
+    subaddr = if isX86 then "1" else "2";
 
     mkAddress = {subnet, last_octet}: let
       # this is totally fake
