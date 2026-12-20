@@ -40,29 +40,15 @@
     "8021q"
   ];
 
-  boot.initrd.systemd.enable = true;
-
   security.acme = {
     acceptTerms = true;
     defaults.email = "acme" + "@" + "tuckershea.com";
     defaults.renewInterval = "weekly";
   };
 
-
-  environment.persistence."/persist" = {
-    hideMounts = true;
-    files = [
-      "/etc/machine-id"
-    ];
-  
-    directories = [
-      "/var/log"
-      "/var/lib/nixos"  # preserve uids/gids between reboots
-      "/var/lib/tailscale"
-      "/var/lib/acme"
-      "/var/lib/systemd/timers"
-    ];
-  };
+  environment.persistence."/persist".directories = [
+    "/var/lib/acme"
+  ];
 
   environment.persistence."/big-persist" = {
     hideMounts = true;

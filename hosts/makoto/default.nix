@@ -49,24 +49,8 @@
     "8021q"
   ];
 
-  boot.initrd.systemd.enable = true;
-
   # makoto needs to load some driver for the
   # ethernet interface. I'm not sure which yet
   # (I think at least igc) so I just allow anything.
   security.lockKernelModules = lib.mkForce false;
-
-  environment.persistence."/persist" = {
-    hideMounts = true;
-    files = [
-      "/etc/machine-id"
-    ];
-
-    directories = [
-      "/var/log"
-      "/var/lib/nixos"  # preserve uids/gids between reboots
-      "/var/lib/tailscale"
-      "/var/lib/systemd/timers"
-    ];
-  };
 }

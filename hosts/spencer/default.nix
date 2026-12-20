@@ -58,8 +58,6 @@
     "8021q"
   ];
 
-  boot.initrd.systemd.enable = true;
-
   # This is really just an easy way
   # to receive on port 25 (smtp) instead
   # of port 8025 (mailrise)
@@ -74,19 +72,8 @@
     '';
   };
 
-  environment.persistence."/persist" = {
-    hideMounts = true;
-    files = [
-      "/etc/machine-id"
-    ];
-  
-    directories = [
-      "/var/log"
-      "/var/lib/nixos"  # preserve uids/gids between reboots
-      "/var/lib/tailscale"
-      "/var/lib/acme"
-      "/var/lib/systemd/timers"
-      config.services.postgresql.dataDir
-    ];
-  };
+  environment.persistence."/persist".directories = [
+    "/var/lib/acme"
+    config.services.postgresql.dataDir
+  ];
 }
