@@ -40,12 +40,6 @@
     };
 
     registry = {
-      # Lock nixpkgs so we don't need to download it
-      # every time we want to do nix run/develop/etc
-      nixpkgs = {
-        from = { id = "nixpkgs"; type = "indirect"; };
-        flake = inputs.nixpkgs;
-      };
       nur = {
         from = { id = "nur"; type = "indirect"; };
         flake = inputs.nur;
