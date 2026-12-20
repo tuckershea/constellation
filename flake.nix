@@ -2,15 +2,15 @@
   description = "My infrastructure";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    darwin.url = "github:lnl7/nix-darwin/nix-darwin-26.05";
+    darwin.url = "github:lnl7/nix-darwin/nix-darwin-26.11";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     sops-nix.url = "github:mic92/sops-nix";
@@ -83,6 +83,7 @@
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         impermanence.nixosModules.impermanence
+        ./hosts/common/nixos/impermanence.nix
         disko.nixosModules.disko
         nix-minecraft.nixosModules.minecraft-servers
         {
@@ -103,6 +104,7 @@
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         impermanence.nixosModules.impermanence
+        ./hosts/common/nixos/impermanence.nix
         disko.nixosModules.disko
         {
           home-manager.users.tuckershea.imports = [
@@ -140,6 +142,7 @@
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         impermanence.nixosModules.impermanence
+        ./hosts/common/nixos/impermanence.nix
         disko.nixosModules.disko
         nix-minecraft.nixosModules.minecraft-servers
         {
@@ -160,6 +163,7 @@
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         impermanence.nixosModules.impermanence
+        ./hosts/common/nixos/impermanence.nix
         disko.nixosModules.disko
         {
           home-manager.users.tuckershea.imports = [
