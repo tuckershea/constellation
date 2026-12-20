@@ -102,7 +102,7 @@
         line-number = "relative";
         bufferline = "multiple";
         cursorline = true;
-        mouse = false;
+        mouse = true;
         rulers = [70];
         soft-wrap.enable = true;
         soft-wrap.wrap-indicator = "↩ ";
