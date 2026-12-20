@@ -66,7 +66,7 @@
     svlint
     typst
     uv
-    verilator
+#   verilator
 
     # Helix
     python313Packages.python-lsp-server
