@@ -5,6 +5,7 @@
 {
   imports = [
     ./auto-upgrade.nix
+    ./boot.nix
     ./cis-hardening.nix
     ./mail.nix
     ./network.nix
