@@ -35,8 +35,10 @@
 
   security.forcePageTableIsolation = true;
 
-  # This is required by podman to run containers in rootless mode.
-  security.unprivilegedUsernsClone = config.virtualisation.containers.enable;
+  # A zero user.max_user_namespaces limit also blocks sandboxed Nix builds.
+  security.allowUserNamespaces =
+    config.nix.settings.sandbox != false || config.virtualisation.containers.enable;
+
   # Disabling user namespaces causes a logrotate configuration check
   # to fail. In order to build logrotate configurations and thus NixOS
   # systems on such machines, we need to disable the check.
